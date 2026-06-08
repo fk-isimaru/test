@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>入室</title>
+</head>
+<body>
+
+<h2>入室システム</h2>
+
+<button onclick="start()">入室</button>
+
+<video id="video" autoplay playsinline width="300"></video>
+
+<p id="status"></p>
+
+<script>
+
+const sheetURL = "ここにGASのURL";
+
+async function start(){
+
+  const stream = await navigator.mediaDevices.getUserMedia({ video:true });
+  document.getElementById("video").srcObject = stream;
+
+  document.getElementById("status").innerText = "撮影中...";
+
+  setTimeout(capture, 3000);
+}
+
+function capture(){
+
+  const video = document.getElementById("video");
+  const canvas = document.createElement("canvas");
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(video,0,0);
+
+  const image = canvas.toDataURL("image/jpeg");
+
+  document.getElementById("status").innerText = "撮影完了";
+
+  // ここは仮で名前固定（後で顔認証にする）
+  sendData("山田太郎", image);
+
+}
+
+function sendData(name, image){
+
+  fetch(sheetURL, {
+    method:"POST",
+    body: JSON.stringify({
+      name:name,
+      type:"入室",
+      health:"OK"
+    })
+  });
+
+}
+
+</script>
+
+</body>
+</html>
