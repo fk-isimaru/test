@@ -51,13 +51,16 @@ function capture(){
 function sendData(name, image){
 
   fetch(sheetURL, {
-    method:"POST",
-    body: JSON.stringify({
-      name:name,
-      type:"入室",
-      health:"OK"
-    })
-  });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    name: name,
+    type: "入室",
+    health: "OK"
+  })
+});
 
 }
 
