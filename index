@@ -16,7 +16,7 @@
 
 <script>
 
-const sheetURL = "ここにGASのURL";
+const sheetURL = "https://script.google.com/macros/s/AKfycbzl-y1t044YrQjVYYrsQhncorufLhSZZoeKaD9cdXTSp9AOLA0g5aDUKRsByt7SnNz1/exec";
 
 async function start(){
 
